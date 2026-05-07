@@ -8,166 +8,26 @@
 
 ## Datasets
 
-TDA expects all datasets to be placed under one root directory, e.g. `$DATA`, and the runner accepts that root through `--data-root` (default: `./dataset/`).
+Dataset download links are extracted from [TDA](https://github.com/kdiAAA/TDA).
 
-```text
-$DATA/
-|-- imagenet/
-|-- caltech-101/
-|-- oxford_pets/
-|-- stanford_cars/
-|-- ...
-```
-
-### Benchmarks
-
-| Benchmark | Runner datasets |
+| Dataset | Download Link |
 |:---|:---|
-| Out-of-Distribution | `I/A/V/R/S` |
-| Cross-Domain | `caltech101/dtd/eurosat/fgvc/food101/oxford_flowers/oxford_pets/stanford_cars/sun397/ucf101` |
+| ImageNet | [Official Website](https://image-net.org/index.php), [classnames.txt](https://drive.google.com/file/d/1-61f_ol79pViBFDG_IDlUQSwoLcn2XXF/view?usp=sharing) |
+| Caltech101 | [101_ObjectCategories.tar.gz](http://www.vision.caltech.edu/Image_Datasets/Caltech101/101_ObjectCategories.tar.gz), [split_zhou_Caltech101.json](https://drive.google.com/file/d/1hyarUivQE36mY6jSomru6Fjd-JzwcCzN/view?usp=sharing) |
+| OxfordPets | [images.tar.gz](https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz), [annotations.tar.gz](https://www.robots.ox.ac.uk/~vgg/data/pets/data/annotations.tar.gz), [split_zhou_OxfordPets.json](https://drive.google.com/file/d/1501r8Ber4nNKvmlFVQZ8SeUHTcdTTEqs/view?usp=sharing) |
+| StanfordCars | [cars_test.tgz](http://ai.stanford.edu/~jkrause/car196/cars_test.tgz), [cars_test_annos_withlabels.mat](http://ai.stanford.edu/~jkrause/car196/cars_test_annos_withlabels.mat), [split_zhou_StanfordCars.json](https://drive.google.com/file/d/1ObCFbaAgVu0I-k_Au-gIUcefirdAuizT/view?usp=sharing) |
+| Flowers102 | [102flowers.tgz](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/102flowers.tgz), [imagelabels.mat](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/imagelabels.mat), [cat_to_name.json](https://drive.google.com/file/d/1AkcxCXeK_RCGCEC_GvmWxjcjaNhu-at0/view?usp=sharing), [split_zhou_OxfordFlowers.json](https://drive.google.com/file/d/1Pp0sRXzZFZq15zVOzKjKBu4A9i01nozT/view?usp=sharing) |
+| Food101 | [Food101 Dataset](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/), [split_zhou_Food101.json](https://drive.google.com/file/d/1QK0tGi096I0Ba6kggatX1ee6dJFIcEJl/view?usp=sharing) |
+| FGVCAircraft | [fgvc-aircraft-2013b.tar.gz](https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/archives/fgvc-aircraft-2013b.tar.gz) |
+| SUN397 | [SUN397.tar.gz](http://vision.princeton.edu/projects/2010/SUN/SUN397.tar.gz), [Partitions.zip](https://vision.princeton.edu/projects/2010/SUN/download/Partitions.zip), [split_zhou_SUN397.json](https://drive.google.com/file/d/1y2RD81BYuiyvebdN-JymPfyWYcd8_MUq/view?usp=sharing) |
+| DTD | [dtd-r1.0.1.tar.gz](https://www.robots.ox.ac.uk/~vgg/data/dtd/download/dtd-r1.0.1.tar.gz), [split_zhou_DescribableTextures.json](https://drive.google.com/file/d/1u3_QfB467jqHgNXC00UIzbLZRQCg2S7x/view?usp=sharing) |
+| EuroSAT | [EuroSAT.zip](http://madm.dfki.de/files/sentinel/EuroSAT.zip), [split_zhou_EuroSAT.json](https://drive.google.com/file/d/1Ip7yaCWFi0eaOFUGga0lUdVi_DDQth1o/view?usp=sharing) |
+| UCF101 | [UCF-101-midframes.zip](https://drive.google.com/file/d/10Jqome3vtUA2keJkNanAiFpgbyC9Hc2O/view?usp=sharing), [split_zhou_UCF101.json](https://drive.google.com/file/d/1I0S0q91hJfsV9Gf4xDIjgDq4AqBNJb1y/view?usp=sharing) |
+| ImageNetV2 | [ImageNetV2 GitHub](https://github.com/modestyachts/ImageNetV2), [imagenetv2-matched-frequency.tar.gz](https://s3-us-west-2.amazonaws.com/imagenetv2public/imagenetv2-matched-frequency.tar.gz) |
+| ImageNet-Sketch | [ImageNet-Sketch GitHub](https://github.com/HaohanWang/ImageNet-Sketch) |
+| ImageNet-A | [Natural Adversarial Examples GitHub](https://github.com/hendrycks/natural-adv-examples) |
+| ImageNet-R | [ImageNet-R GitHub](https://github.com/hendrycks/imagenet-r) |
 
-### Dataset Layout
+## Prompt Reference
 
-| Dataset | Runner key | Expected directory under `$DATA` | Required contents |
-|:---|:---|:---|:---|
-| ImageNet | `I` | `imagenet/` | `images/val/` with ImageNet validation folders; `classnames.txt` is also prepared for reuse by ImageNet variants. |
-| ImageNet-A | `A` | `imagenet-adversarial/` | `imagenet-a/`; copy `classnames.txt` from `imagenet/`. |
-| ImageNetV2 | `V` | `imagenetv2/` | `imagenetv2-matched-frequency-format-val/`; copy `classnames.txt` from `imagenet/`. |
-| ImageNet-R | `R` | `imagenet-rendition/` | `imagenet-r/`; copy `classnames.txt` from `imagenet/`. |
-| ImageNet-Sketch | `S` | `imagenet-sketch/` | `images/`; copy `classnames.txt` from `imagenet/`. |
-| Caltech101 | `caltech101` | `caltech-101/` | `101_ObjectCategories/`; `split_zhou_Caltech101.json`. |
-| OxfordPets | `oxford_pets` | `oxford_pets/` | `images/`; `annotations/`; `split_zhou_OxfordPets.json`. |
-| StanfordCars | `stanford_cars` | `stanford_cars/` | `cars_test/`; `cars_test_annos_withlabels.mat`; `devkit/`; `split_zhou_StanfordCars.json`. |
-| Flowers102 | `oxford_flowers` | `oxford_flowers/` | `jpg/`; `imagelabels.mat`; `cat_to_name.json`; `split_zhou_OxfordFlowers.json`. |
-| Food101 | `food101` | `food-101/` | `images/`; `meta/`; `license_agreement.txt`; `README.txt`; `split_zhou_Food101.json`. |
-| FGVCAircraft | `fgvc` | `fgvc_aircraft/` | `images/`; dataset text files including `variants.txt` and `images_variant_test.txt`. |
-| SUN397 | `sun397` | `sun397/` | `SUN397/`; partition text files; `split_zhou_SUN397.json`. |
-| DTD | `dtd` | `dtd/` | `images/`; `imdb/`; `labels/`; `split_zhou_DescribableTextures.json`. |
-| EuroSAT | `eurosat` | `eurosat/` | `2750/`; `split_zhou_EuroSAT.json`. |
-| UCF101 | `ucf101` | `ucf101/` | `UCF-101-midframes/`; `split_zhou_UCF101.json`. |
-
-### Class Name Sources
-
-| Dataset group | Class name source |
-|:---|:---|
-| ImageNet | Hard-coded ImageNet class list in TDA. |
-| ImageNet-A / ImageNetV2 / ImageNet-R / ImageNet-Sketch | `classnames.txt`, using ImageNet folder ids as keys. |
-| FGVCAircraft | `variants.txt`, with test samples from `images_variant_test.txt`. |
-| Other cross-domain datasets | The fixed `split_zhou_*.json` test split files. |
-
-## Prompts
-
-TDA builds CLIP text weights by replacing underscores in each class name with spaces, formatting every template with the class name, encoding the prompts with CLIP, normalizing each text embedding, averaging the embeddings for each class, and normalizing the averaged class embedding again.
-
-### Seven-Template Ensemble
-
-Used by `ImageNet`, `ImageNet-A`, `ImageNetV2`, `Caltech101`, `StanfordCars`, and `SUN397`.
-
-```text
-itap of a {}.
-a bad photo of the {}.
-a origami {}.
-a photo of the large {}.
-a {} in a video game.
-art of the {}.
-a photo of the small {}.
-```
-
-### Single-Template Datasets
-
-| Dataset | Prompt template |
-|:---|:---|
-| DTD | `{} texture.` |
-| EuroSAT | `a centered satellite photo of {}.` |
-| FGVCAircraft | `a photo of a {}, a type of aircraft.` |
-| Food101 | `a photo of {}, a type of food.` |
-| Flowers102 | `a photo of a {}, a type of flower.` |
-| OxfordPets | `a photo of a {}, a type of pet.` |
-| UCF101 | `a photo of a person doing {}.` |
-
-### ImageNet-R and ImageNet-Sketch Prompt Ensemble
-
-Both `ImageNet-R` and `ImageNet-Sketch` use the same 80-template ensemble.
-
-```text
-a bad photo of a {}.
-a photo of many {}.
-a sculpture of a {}.
-a photo of the hard to see {}.
-a low resolution photo of the {}.
-a rendering of a {}.
-graffiti of a {}.
-a bad photo of the {}.
-a cropped photo of the {}.
-a tattoo of a {}.
-the embroidered {}.
-a photo of a hard to see {}.
-a bright photo of a {}.
-a photo of a clean {}.
-a photo of a dirty {}.
-a dark photo of the {}.
-a drawing of a {}.
-a photo of my {}.
-the plastic {}.
-a photo of the cool {}.
-a close-up photo of a {}.
-a black and white photo of the {}.
-a painting of the {}.
-a painting of a {}.
-a pixelated photo of the {}.
-a sculpture of the {}.
-a bright photo of the {}.
-a cropped photo of a {}.
-a plastic {}.
-a photo of the dirty {}.
-a jpeg corrupted photo of a {}.
-a blurry photo of the {}.
-a photo of the {}.
-a good photo of the {}.
-a rendering of the {}.
-a {} in a video game.
-a photo of one {}.
-a doodle of a {}.
-a close-up photo of the {}.
-a photo of a {}.
-the origami {}.
-the {} in a video game.
-a sketch of a {}.
-a doodle of the {}.
-a origami {}.
-a low resolution photo of a {}.
-the toy {}.
-a rendition of the {}.
-a photo of the clean {}.
-a photo of a large {}.
-a rendition of a {}.
-a photo of a nice {}.
-a photo of a weird {}.
-a blurry photo of a {}.
-a cartoon {}.
-art of a {}.
-a sketch of the {}.
-a embroidered {}.
-a pixelated photo of a {}.
-itap of the {}.
-a jpeg corrupted photo of the {}.
-a good photo of a {}.
-a plushie {}.
-a photo of the nice {}.
-a photo of the small {}.
-a photo of the weird {}.
-the cartoon {}.
-art of the {}.
-a drawing of the {}.
-a photo of the large {}.
-a black and white photo of a {}.
-the plushie {}.
-a dark photo of a {}.
-itap of a {}.
-graffiti of the {}.
-a toy {}.
-itap of my {}.
-a photo of a cool {}.
-a photo of a small {}.
-a tattoo of the {}.
-```
+Prompt templates and CLIP text classifier construction can be referenced from TDA: [datasets](https://github.com/kdiAAA/TDA/tree/main/datasets), [utils.py](https://github.com/kdiAAA/TDA/blob/main/utils.py).
